@@ -26,15 +26,73 @@ In timing diagram Q0 is changing as soon as the negative edge of clock pulse is 
 
 /* write all the steps invloved */
 
+1.Increment count on each positive edge of the clock.
+
+2.Reset count to zero when it reaches 15.
+
+3.Generate clock signal (clk).
+
+4.Instantiate the RippleCounter module.
+
+5.Conduct functional testing by displaying the count at each clock cycle for 16 cycles.
+
 **PROGRAM**
 
 /* Program for 4 Bit Ripple Counter and verify its truth table in quartus using Verilog programming.
 
- Developed by: RegisterNumber:
+ Developed by:Ramya L RegisterNumber:212225040330
+ ```
+module exp12(q, clk, reset);
+
+output [3:0] q;
+input clk, reset;
+
+T_FF tff0(q[0], clk, reset);
+T_FF tff1(q[1], q[0], reset);
+T_FF tff2(q[2], q[1], reset);
+T_FF tff3(q[3], q[2], reset);
+
+endmodule
+
+
+module T_FF(q, clk, reset);
+
+output q;
+input clk, reset;
+
+wire d;
+
+D_FF dff0(q, d, clk, reset);
+
+not n1(d, q);
+
+endmodule
+
+
+module D_FF(q, d, clk, reset);
+
+output q;
+input d, clk, reset;
+
+reg q;
+
+always @(negedge clk or posedge reset)
+begin
+  if (reset)
+      q = 1'b0;
+  else
+      q = d;
+end
+
+endmodule
+```
 */
 
 **RTL LOGIC FOR 4 Bit Ripple Counter**
+<img width="1767" height="407" alt="image" src="https://github.com/user-attachments/assets/4528f23b-94e8-4837-8a67-17310cf38414" />
 
 **TIMING DIGRAMS FOR 4 Bit Ripple Counter**
+<img width="1437" height="721" alt="image" src="https://github.com/user-attachments/assets/fa096c17-3070-4dd0-bfbc-b1864012c838" />
 
 **RESULTS**
+The 4-bit Ripple Counter was successfully designed and its counting operation was verified.
